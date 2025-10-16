@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+        <h1>Meme Kanseri Risk Tahmini</h1>
+        <p>Lütfen patoloji raporundaki 9 özelliği giriniz.</p>
+
+        <form action="{{ url_for('predict') }}" method="post">
+            <div class="form-grid">
+                <label for="clump_thickness">Küme Kalınlığı (1-10)</label>
+                <input type="number" id="clump_thickness" name="clump_thickness" min="1" max="10" required>
+
+                <label for="cell_size">Hücre Boyutu Tekdüzeliği (1-10)</label>
+                <input type="number" id="cell_size" name="cell_size" min="1" max="10" required>
+
+                <label for="cell_shape">Hücre Şekli Tekdüzeliği (1-10)</label>
+                <input type="number" id="cell_shape" name="cell_shape" min="1" max="10" required>
+
+                <label for="adhesion">Marjinal Yapışma (1-10)</label>
+                <input type="number" id="adhesion" name="adhesion" min="1" max="10" required>
+                
+                <label for="epithelial_size">Tek Epitel Hücre Boyutu (1-10)</label>
+                <input type="number" id="epithelial_size" name="epithelial_size" min="1" max="10" required>
+
+                <label for="bare_nuclei">Çıplak Çekirdek (1-10)</label>
+                <input type="number" id="bare_nuclei" name="bare_nuclei" min="1" max="10" required>
+
+                <label for="chromatin">Donuk Kromatin (1-10)</label>
+                <input type="number" id="chromatin" name="chromatin" min="1" max="10" required>
+
+                <label for="nucleoli">Normal Çekirdekçik (1-10)</label>
+                <input type="number" id="nucleoli" name="nucleoli" min="1" max="10" required>
+
+                <label for="mitoses">Mitoz (1-10)</label>
+                <input type="number" id="mitoses" name="mitoses" min="1" max="10" required>
+            </div>
+            
+            <button type="submit">Tahmin Et</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            <h2>{{ prediction_text }}</h2>
+            <h3>{{ probability_text }}</h3>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+
+</html>
